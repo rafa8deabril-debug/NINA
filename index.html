@@ -12,6 +12,28 @@
 
 <div class="heart-field" id="heartField"></div>
 
+<section class="galaxia">
+  <div class="remolino"></div>
+  <div class="estrellas" id="estrellas"></div>
+
+  <div class="insignia i1">nebulosa<br>de besos</div>
+  <div class="insignia i2">nuestro<br>universo</div>
+  <div class="insignia i3">destino<br>estelar</div>
+  <div class="insignia i4">infinito ∞</div>
+  <div class="insignia i5">constelación<br>de risas</div>
+
+  <div class="eyebrow">toca la pantalla para comenzar</div>
+  <canvas id="corazonParticulas"></canvas>
+  <div class="galaxia-texto">una galaxia hecha de nosotros dos</div>
+  <div class="galaxia-scroll">desliza ↓</div>
+</section>
+
+<!-- Música de fondo: coloca un archivo llamado musica.mp3 en esta misma
+     carpeta (junto a index.html). Se activa con el primer toque en la
+     pantalla, ya que los navegadores no permiten autoplay con sonido -->
+<audio id="musicaFondo" src="musica.mp3" loop preload="auto"></audio>
+<button class="musica-control" id="botonMusica" aria-label="Reproducir o pausar música" title="Música">♪</button>
+
 <section class="hero">
   <div class="eyebrow">Feliz día, mi novia</div>
   <h1>
@@ -223,6 +245,84 @@
     field.appendChild(h);
   }
 
+  // Estrellitas fijas de la portada "galaxia del amor"
+  const cieloEstrellas = document.getElementById('estrellas');
+  for (let i = 0; i < 60; i++) {
+    const e = document.createElement('div');
+    e.className = 'estrella';
+    e.style.left = Math.random() * 100 + '%';
+    e.style.top = Math.random() * 100 + '%';
+    e.style.animationDelay = (Math.random() * 3) + 's';
+    cieloEstrellas.appendChild(e);
+  }
+
+  // Corazón dibujado con partículas en canvas (efecto "nebulosa" tipo galaxia)
+  (function dibujarCorazon(){
+    const canvas = document.getElementById('corazonParticulas');
+    const ctx = canvas.getContext('2d');
+    let ancho, alto, dpr;
+
+    function medir(){
+      dpr = window.devicePixelRatio || 1;
+      ancho = canvas.clientWidth;
+      alto = canvas.clientHeight;
+      canvas.width = ancho * dpr;
+      canvas.height = alto * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    medir();
+    window.addEventListener('resize', medir);
+
+    // Genera puntos sobre la curva paramétrica de un corazón
+    const puntos = [];
+    const cantidad = 260;
+    for (let i = 0; i < cantidad; i++) {
+      const t = (i / cantidad) * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+      // un poco de dispersión aleatoria, como una nube de partículas
+      const disp = Math.random() * 6;
+      const angDisp = Math.random() * Math.PI * 2;
+      puntos.push({
+        x: x + Math.cos(angDisp) * disp,
+        y: y + Math.sin(angDisp) * disp,
+        r: 1 + Math.random() * 1.8,
+        fase: Math.random() * Math.PI * 2,
+        color: Math.random() > 0.25 ? 'rgba(240,90,160,ALPHA)' : 'rgba(230,198,92,ALPHA)'
+      });
+    }
+
+    let tiempo = 0;
+    function animar(){
+      tiempo += 0.02;
+      ctx.clearRect(0, 0, ancho, alto);
+
+      const escala = Math.min(ancho, alto) / 34;
+      const cx = ancho / 2;
+      const cy = alto / 2;
+
+      // resplandor central
+      const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(ancho, alto) / 2);
+      glow.addColorStop(0, 'rgba(240,60,140,0.18)');
+      glow.addColorStop(1, 'rgba(240,60,140,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, ancho, alto);
+
+      puntos.forEach(p => {
+        const titileo = 0.55 + 0.45 * Math.sin(tiempo * 2 + p.fase);
+        const px = cx + p.x * escala;
+        const py = cy + p.y * escala;
+        ctx.beginPath();
+        ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color.replace('ALPHA', titileo.toFixed(2));
+        ctx.fill();
+      });
+
+      requestAnimationFrame(animar);
+    }
+    animar();
+  })();
+
   // Revela cada sección con una animación suave cuando entra en pantalla
   const revelados = document.querySelectorAll('.reveal');
   const observador = new IntersectionObserver((entradas) => {
@@ -266,6 +366,40 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') cerrarLightbox();
+  });
+
+  // Música de fondo: los navegadores bloquean el autoplay con sonido,
+  // así que se activa con el primer toque en la pantalla, y además hay
+  // un botón flotante para pausarla o volver a ponerla en cualquier momento
+  const musica = document.getElementById('musicaFondo');
+  const botonMusica = document.getElementById('botonMusica');
+  let musicaIniciada = false;
+
+  function activarMusicaPrimeraVez(){
+    if (musicaIniciada) return;
+    musicaIniciada = true;
+    musica.volume = 0.55;
+    musica.play().then(() => {
+      botonMusica.classList.add('sonando');
+      botonMusica.textContent = '♫';
+    }).catch(() => {
+      // si el navegador aún así bloquea, el usuario puede tocar el botón
+    });
+  }
+  document.addEventListener('click', activarMusicaPrimeraVez, { once: true });
+  document.addEventListener('touchstart', activarMusicaPrimeraVez, { once: true });
+
+  botonMusica.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (musica.paused) {
+      musica.play();
+      botonMusica.classList.add('sonando');
+      botonMusica.textContent = '♫';
+    } else {
+      musica.pause();
+      botonMusica.classList.remove('sonando');
+      botonMusica.textContent = '♪';
+    }
   });
 </script>
 

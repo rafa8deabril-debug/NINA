@@ -238,6 +238,118 @@ section{ position:relative; z-index:1; }
   .marco-grande img{ height: 320px; }
 }
 
+/* ---------- Portada "Galaxia del amor" ---------- */
+.galaxia{
+  position: relative;
+  min-height: 100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #1a0410 0%, #0d020a 45%, #05010a 75%, #020006 100%);
+  text-align:center;
+}
+
+/* remolino de fondo, gira muy lento */
+.galaxia .remolino{
+  position:absolute; inset:-20%;
+  background:
+    conic-gradient(from 0deg at 50% 50%,
+      rgba(240,60,140,0.10) 0deg,
+      transparent 40deg,
+      rgba(201,162,39,0.08) 90deg,
+      transparent 140deg,
+      rgba(240,60,140,0.10) 200deg,
+      transparent 260deg,
+      rgba(201,162,39,0.06) 320deg,
+      transparent 360deg);
+  animation: girar 90s linear infinite;
+  filter: blur(6px);
+}
+@keyframes girar{ from{ transform: rotate(0deg); } to{ transform: rotate(360deg); } }
+
+/* estrellitas fijas de fondo */
+.galaxia .estrellas{ position:absolute; inset:0; }
+.estrella{
+  position:absolute; width:2px; height:2px; border-radius:50%;
+  background: #ffe9f0; opacity:0.6;
+  animation: titilar 3s ease-in-out infinite;
+}
+@keyframes titilar{ 0%,100%{ opacity:0.15; } 50%{ opacity:0.9; } }
+
+/* corazón de partículas dibujado en canvas */
+.galaxia canvas#corazonParticulas{
+  position: relative; z-index:2;
+  width: min(78vw, 380px); height: min(78vw, 380px);
+}
+
+.galaxia .eyebrow{ position:relative; z-index:2; }
+
+.galaxia-texto{
+  position: relative; z-index:2;
+  font-family:'Playfair Display', serif; font-style: italic;
+  color: var(--rosa); font-size: clamp(1.1rem, 4vw, 1.5rem);
+  margin-top: -18px;
+  text-shadow: 0 0 20px rgba(240,60,140,0.5);
+}
+
+/* insignias flotantes con frases, tipo "nebulosa de besos" */
+.insignia{
+  position:absolute; z-index:2;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.14), rgba(92,31,46,0.55));
+  border: 1px solid rgba(230,198,92,0.45);
+  color: var(--rosa-suave); font-style:italic; font-size: 0.78rem;
+  padding: 6px; line-height:1.15;
+  backdrop-filter: blur(2px);
+  animation: flotar 6s ease-in-out infinite;
+  box-shadow: 0 0 22px rgba(240,60,140,0.15);
+}
+.insignia.i1{ width: 96px; height:96px; top: 12%; left: 8%;  animation-delay: 0s; }
+.insignia.i2{ width: 78px; height:78px; top: 20%; right: 10%; animation-delay: 1.2s; }
+.insignia.i3{ width: 86px; height:86px; bottom: 22%; left: 6%; animation-delay: 2.1s; }
+.insignia.i4{ width: 70px; height:70px; bottom: 14%; right: 8%; animation-delay: 0.6s; }
+.insignia.i5{ width: 64px; height:64px; top: 46%; left: 2%; animation-delay: 1.8s; display:none; }
+
+@keyframes flotar{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-14px); }
+}
+
+@media (min-width: 700px){
+  .insignia.i5{ display:flex; }
+}
+@media (max-width: 480px){
+  .insignia{ font-size: 0.68rem; }
+  .insignia.i1{ width:74px; height:74px; }
+  .insignia.i2{ width:64px; height:64px; }
+  .insignia.i3{ width:68px; height:68px; }
+  .insignia.i4{ width:56px; height:56px; }
+}
+
+.galaxia-scroll{
+  position: relative; z-index:2; margin-top: 26px;
+  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--rosa); opacity:0.75; animation: bob 2.4s ease-in-out infinite;
+}
+
+/* ---------- Reproductor de música flotante ---------- */
+.musica-control{
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7a2436, var(--vino-medio) 75%);
+  border: 1px solid rgba(201,162,39,0.6);
+  color: var(--dorado-claro); font-size: 22px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  transition: transform 0.25s ease;
+}
+.musica-control:hover{ transform: scale(1.08); }
+.musica-control.sonando{ animation: latido 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce){
+  .galaxia .remolino, .estrella, .insignia, .musica-control.sonando{ animation: none; }
+}
+
 /* ---------- Galería tipo polaroid ---------- */
 .galeria{ max-width: 1080px; margin: 0 auto; padding: 60px 24px 130px; }
 .grid-fotos{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
