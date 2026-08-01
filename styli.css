@@ -143,9 +143,42 @@ section{ position:relative; z-index:1; }
 }
 
 /* ---------- Carta ---------- */
-.carta{ max-width: 700px; margin: 0 auto; padding: 110px 28px 90px; text-align:center; }
+.carta{ max-width: 700px; margin: 0 auto; padding: 90px 24px 90px; text-align:center; }
 .carta p{ font-size: 1.32rem; line-height: 1.9; color: var(--rosa-suave); font-weight: 400; margin-bottom: 26px; }
 .carta .firma{ margin-top: 34px; font-family:'Playfair Display', serif; font-style: italic; font-size: 1.4rem; color: var(--marfil); }
+
+/* cuadrito decorativo tipo carta, con marco doble y esquinas doradas,
+   usado tanto en "Para ti" como en "Lo que viene" */
+.carta-caja{
+  position: relative;
+  max-width: 620px;
+  margin: 40px auto 0;
+  padding: 52px 38px;
+  background: linear-gradient(160deg, rgba(255,248,242,0.07), rgba(255,248,242,0.02));
+  border: 1px solid rgba(201,162,39,0.4);
+  border-radius: 3px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35), inset 0 0 50px rgba(0,0,0,0.18);
+}
+.carta-caja::before{
+  content:'';
+  position:absolute; inset: 11px;
+  border: 1px solid rgba(201,162,39,0.22);
+  pointer-events:none;
+}
+.carta-caja p:last-of-type{ margin-bottom: 0; }
+.carta-caja .esquina{
+  position:absolute; width: 24px; height: 24px;
+  border: 2px solid var(--dorado-claro);
+  opacity: 0.8;
+}
+.carta-caja .esquina-tl{ top: 4px; left: 4px; border-right: none; border-bottom: none; }
+.carta-caja .esquina-tr{ top: 4px; right: 4px; border-left: none; border-bottom: none; }
+.carta-caja .esquina-bl{ bottom: 4px; left: 4px; border-right: none; border-top: none; }
+.carta-caja .esquina-br{ bottom: 4px; right: 4px; border-left: none; border-top: none; }
+
+@media (max-width: 600px){
+  .carta-caja{ padding: 40px 22px; }
+}
 
 .sello{
   width: 54px; height: 54px; margin: 26px auto 0;
@@ -428,32 +461,8 @@ section{ position:relative; z-index:1; }
   pointer-events:none;
 }
 .insignia:hover{ transform: scale(1.1); box-shadow: 0 0 34px rgba(240,60,140,0.45); outline-color: rgba(255,255,255,0.9); }
-.insignia .texto-original{
-  position:relative; z-index:1;
-  display:inline-block;
-  font-family:'Playfair Display', serif; font-style: italic; font-weight:600;
-  letter-spacing: 0.02em;
-  background: rgba(36,11,17,0.55);
-  border: 1px solid rgba(230,198,92,0.55);
-  border-radius: 12px;
-  padding: 7px 11px;
-  backdrop-filter: blur(3px);
-  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-}
-.insignia .texto-revelado{
-  display:none; position:relative; z-index:1;
-  font-family:'Playfair Display', serif; font-style: italic; font-weight:500;
-  letter-spacing: 0.01em;
-  font-size: 0.74em; line-height:1.35;
-  background: rgba(36,11,17,0.62);
-  border: 1px solid rgba(230,198,92,0.55);
-  border-radius: 12px;
-  padding: 8px 12px;
-  backdrop-filter: blur(3px);
-  box-shadow: 0 3px 12px rgba(0,0,0,0.35);
-  text-shadow: 0 1px 4px rgba(0,0,0,0.65);
-}
+.insignia .texto-original{ position:relative; z-index:1; text-shadow: 0 1px 5px rgba(0,0,0,0.75); }
+.insignia .texto-revelado{ display:none; position:relative; z-index:1; font-size: 0.74em; text-shadow: 0 1px 5px rgba(0,0,0,0.8); }
 .insignia.revelada .texto-original{ display:none; }
 .insignia.revelada .texto-revelado{ display:block; }
 .insignia.revelada{ animation: latido 1.4s ease-in-out infinite; }
@@ -548,7 +557,7 @@ section{ position:relative; z-index:1; }
 .lightbox .cerrar:hover{ color: var(--dorado-claro); }
 
 /* ---------- Promesas ---------- */
-.promesas{ max-width: 680px; margin: 0 auto; padding: 90px 28px 60px; text-align:center; }
+.promesas{ max-width: 680px; margin: 0 auto; padding: 70px 24px 60px; text-align:center; }
 .promesas p{ font-size: 1.3rem; line-height: 1.85; color: var(--rosa-suave); font-weight:400; margin-bottom: 22px; }
 .promesas .destacado{
   font-family:'Playfair Display', serif; font-style:italic; color: var(--dorado-claro); font-size: 1.5rem; margin-top: 30px;
