@@ -3,214 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5 Meses ♡</title>
+<title>Día de la Novia ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  /* ============================================================
-     EDITA AQUÍ TUS DATOS
-     - Nombres, fecha y textos: búscalos más abajo con "EDITA"
-     - Fotos: crea una carpeta "fotos" junto a este archivo y sube
-       foto1.jpg ... foto6.jpg (o cambia los nombres en el HTML)
-     ============================================================ */
-
-  :root{
-    --vino: #5c1f2e;
-    --vino-oscuro: #240b11;
-    --vino-medio: #3e1520;
-    --rosa: #f0c9d1;
-    --rosa-suave: #fbe9ec;
-    --dorado: #c9a227;
-    --dorado-claro: #e6c65c;
-    --marfil: #fff8f2;
-    --texto: #3a1c22;
-  }
-
-  *{ margin:0; padding:0; box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-
-  body{
-    background: linear-gradient(180deg, var(--vino-oscuro), var(--vino) 12%, var(--vino) 88%, var(--vino-oscuro));
-    color: var(--marfil);
-    font-family:'Cormorant Garamond', serif;
-    overflow-x:hidden;
-  }
-
-  .heart-field{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-  .floating-heart{
-    position:absolute; bottom:-10%;
-    color: rgba(240,201,209,0.22);
-    font-size: 22px;
-    animation: rise linear infinite;
-  }
-  @keyframes rise{
-    0%{ transform: translateY(0) rotate(0deg); opacity:0; }
-    10%{ opacity:1; }
-    90%{ opacity:1; }
-    100%{ transform: translateY(-110vh) rotate(25deg); opacity:0; }
-  }
-
-  section{ position:relative; z-index:1; }
-
-  .divisor{
-    display:flex; align-items:center; justify-content:center;
-    gap: 18px; max-width: 420px; margin: 0 auto; opacity: 0.85;
-  }
-  .divisor .linea{ flex:1; height:1px; background: linear-gradient(90deg, transparent, var(--dorado), transparent); }
-  .divisor svg{ width: 26px; height: 26px; flex-shrink:0; }
-
-  .hero{
-    min-height:100vh;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; padding: 60px 24px;
-  }
-
-  .eyebrow{
-    letter-spacing: 0.35em; text-transform: uppercase; font-size: 13px;
-    color: var(--dorado); margin-bottom: 18px; font-weight:600;
-  }
-
-  .hero h1{
-    font-family:'Playfair Display', serif; font-weight:700;
-    font-size: clamp(3.2rem, 12vw, 7rem);
-    line-height: 0.95; color: var(--marfil);
-    text-shadow: 0 0 40px rgba(201,162,39,0.25);
-  }
-
-  .hero h1 span{
-    display:block; font-style: italic; font-weight:500;
-    font-size: 0.32em; color: var(--rosa); margin-top: 14px;
-  }
-
-  .pulse-heart{
-    margin: 40px 0 10px; width: 70px; height: 70px;
-    position:relative; animation: latido 1.4s ease-in-out infinite;
-  }
-  .pulse-heart svg{ width:100%; height:100%; filter: drop-shadow(0 0 18px rgba(201,162,39,0.5)); }
-  @keyframes latido{
-    0%,100%{ transform:scale(1); } 15%{ transform:scale(1.15); }
-    30%{ transform:scale(0.98); } 45%{ transform:scale(1.1); } 60%{ transform:scale(1); }
-  }
-
-  .fecha{ font-style: italic; color: var(--rosa); font-size: 1.15rem; letter-spacing: 0.05em; margin-top: 6px; }
-
-  .scroll-hint{
-    position:absolute; bottom: 34px; font-size: 12px; letter-spacing: 0.3em;
-    text-transform: uppercase; color: var(--rosa); opacity: 0.7;
-    animation: bob 2.4s ease-in-out infinite;
-  }
-  @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(6px); } }
-
-  .titulo-seccion{
-    text-align:center; font-family:'Playfair Display', serif; font-style: italic;
-    color: var(--dorado); font-size: clamp(1.7rem, 4vw, 2.4rem);
-    margin-bottom: 14px;
-  }
-  .subtitulo-seccion{
-    text-align:center; color: var(--rosa); font-size: 1.05rem; opacity:0.85;
-    margin-bottom: 54px; letter-spacing: 0.04em;
-  }
-
-  .carta{ max-width: 700px; margin: 0 auto; padding: 110px 28px 90px; text-align:center; }
-  .carta p{ font-size: 1.32rem; line-height: 1.9; color: var(--rosa-suave); font-weight: 400; margin-bottom: 26px; }
-  .carta .firma{ margin-top: 34px; font-family:'Playfair Display', serif; font-style: italic; font-size: 1.4rem; color: var(--marfil); }
-
-  .apodos{ max-width: 900px; margin: 0 auto; padding: 90px 28px; }
-  .apodos-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 20px; }
-  .apodo-card{
-    background: rgba(255,248,242,0.05);
-    border: 1px solid rgba(201,162,39,0.35);
-    border-radius: 6px; padding: 34px 22px; text-align:center;
-    transition: transform 0.3s ease, background 0.3s ease;
-  }
-  .apodo-card:hover{ transform: translateY(-6px); background: rgba(255,248,242,0.09); }
-  .apodo-card .palabra{
-    font-family:'Playfair Display', serif; font-style:italic; font-weight:700;
-    font-size: 1.7rem; color: var(--dorado-claro); margin-bottom: 14px;
-  }
-  .apodo-card p{ font-size: 1.05rem; line-height: 1.6; color: var(--rosa-suave); font-weight:400; }
-
-  @media (max-width: 720px){ .apodos-grid{ grid-template-columns: 1fr; } }
-
-  .razones{ max-width: 780px; margin: 0 auto; padding: 90px 28px; }
-  .lista-razones{ list-style:none; margin-top: 10px; }
-  .lista-razones li{
-    display:flex; gap: 18px; align-items:flex-start;
-    font-size: 1.25rem; line-height: 1.7; color: var(--rosa-suave);
-    padding: 16px 0; border-bottom: 1px solid rgba(201,162,39,0.18);
-  }
-  .lista-razones li:last-child{ border-bottom:none; }
-  .lista-razones .num{
-    font-family:'Playfair Display', serif; font-style: italic; color: var(--dorado);
-    font-size: 1.4rem; min-width: 34px;
-  }
-
-  .timeline{ max-width: 800px; margin: 0 auto; padding: 90px 28px 120px; }
-  .meses{ display:flex; justify-content: space-between; align-items:flex-end; position:relative; gap: 8px; margin-top: 10px; }
-  .meses::before{
-    content:''; position:absolute; left:0; right:0; top: 11px; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--dorado), transparent); opacity: 0.5;
-  }
-  .mes{ flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; }
-  .mes .punto{
-    width: 24px; height: 24px; border-radius:50%; background: var(--vino);
-    border: 2px solid var(--dorado); margin-bottom: 14px;
-    display:flex; align-items:center; justify-content:center;
-    font-size: 12px; color: var(--dorado); font-weight:600; z-index:1;
-  }
-  .mes:last-child .punto{ background: var(--dorado); color: var(--vino-oscuro); box-shadow: 0 0 20px rgba(201,162,39,0.7); }
-  .mes .etiqueta{ font-size: 0.95rem; color: var(--rosa); font-style: italic; max-width: 100px; }
-
-  @media (max-width: 600px){
-    .meses{ flex-wrap: wrap; row-gap: 30px; }
-    .meses::before{ display:none; }
-    .mes{ flex: 0 0 30%; }
-  }
-
-  .galeria{ max-width: 1080px; margin: 0 auto; padding: 60px 24px 130px; }
-  .grid-fotos{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
-  .marco{
-    background: var(--marfil); padding: 14px 14px 40px; border-radius: 3px;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
-    transform: rotate(var(--r, -2deg));
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-  }
-  .marco:nth-child(2n){ --r: 2deg; }
-  .marco:nth-child(3n){ --r: -1deg; }
-  .marco:nth-child(4n){ --r: 1.5deg; }
-  .marco:hover{ transform: rotate(0deg) scale(1.035); box-shadow: 0 24px 55px rgba(0,0,0,0.5); }
-  .marco img{ width:100%; height: 300px; object-fit: cover; display:block; filter: sepia(8%) saturate(105%); }
-  .marco .caption{
-    text-align:center; font-family:'Playfair Display', serif; font-style: italic;
-    color: var(--vino-oscuro); margin-top: 14px; font-size: 1rem;
-  }
-
-  .promesas{ max-width: 680px; margin: 0 auto; padding: 90px 28px 60px; text-align:center; }
-  .promesas p{ font-size: 1.3rem; line-height: 1.85; color: var(--rosa-suave); font-weight:400; margin-bottom: 22px; }
-  .promesas .destacado{
-    font-family:'Playfair Display', serif; font-style:italic; color: var(--dorado-claro); font-size: 1.5rem; margin-top: 30px;
-  }
-
-  footer{ text-align:center; padding: 70px 24px 90px; }
-  footer .corazon-final{ width: 34px; height:34px; margin: 0 auto 18px; animation: latido 1.4s ease-in-out infinite; }
-  footer .corazon-final svg{ width:100%; height:100%; }
-  footer p{ color: var(--rosa); font-style: italic; font-size: 1.15rem; letter-spacing: 0.02em; }
-  footer .mini{ margin-top: 10px; font-size: 0.8rem; opacity: 0.5; letter-spacing: 0.15em; text-transform: uppercase; }
-
-  @media (prefers-reduced-motion: reduce){
-    .floating-heart, .pulse-heart, .scroll-hint, footer .corazon-final{ animation: none; }
-  }
-</style>
+<link rel="stylesheet" href="styli.css">
 </head>
 <body>
 
 <div class="heart-field" id="heartField"></div>
 
 <section class="hero">
-  <div class="eyebrow">Nuestra pequeña historia</div>
+  <div class="eyebrow">Feliz día, mi novia</div>
   <h1>
-    5 Meses
-    <span>juntos, [Tu Nombre] &amp; [Nombre de ella]</span>
+    Día de la Novia
+    <span>[Tu Nombre] &amp; [Nombre de ella]</span>
   </h1>
 
   <div class="pulse-heart">
@@ -219,11 +25,12 @@
     </svg>
   </div>
 
-  <div class="fecha"><!-- EDITA la fecha --> 2 de julio, 2026</div>
+  <div class="fecha"><!-- EDITA la fecha --> 1 de agosto, 2026</div>
+  <div class="fecha" style="margin-top:4px; font-size:0.95rem; opacity:0.85;">y mañana, nuestro sexto mes juntos</div>
   <div class="scroll-hint">desliza ↓</div>
 </section>
 
-<section class="carta">
+<section class="carta reveal">
   <div class="titulo-seccion">Para ti</div>
   <p>
     <!-- EDITA este mensaje con tus propias palabras -->
@@ -239,10 +46,14 @@
   </p>
   <p>
     Gracias por elegirme, por tenerme paciencia, por quedarte incluso en los días donde no tenía
-    mucho que ofrecer más que mis ganas de seguir intentándolo contigo. Este cachito de tiempo
-    se siente enorme, y quiero que sepas que pienso seguir sumando meses a tu lado.
+    mucho que ofrecer más que mis ganas de seguir intentándolo contigo. Hoy quiero celebrarte a
+    ti, simplemente por ser mi novia. Y justo mañana, como si el universo también quisiera
+    festejar, cumplimos seis meses juntos.
   </p>
   <div class="firma">Con todo mi cariño, [Tu Nombre]</div>
+  <div class="sello" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 3 15 3 8.5C3 5.5 5.2 3 8 3C9.9 3 11.4 4 12 5.5C12.6 4 14.1 3 16 3C18.8 3 21 5.5 21 8.5C21 15 12 21 12 21Z" fill="#E6C65C"/></svg>
+  </div>
 </section>
 
 <div class="divisor">
@@ -251,7 +62,7 @@
   <div class="linea"></div>
 </div>
 
-<section class="apodos">
+<section class="apodos reveal">
   <div class="titulo-seccion">Niña, bebé, criatura</div>
   <div class="subtitulo-seccion">porque un solo nombre nunca fue suficiente para ti</div>
   <div class="apodos-grid">
@@ -279,7 +90,7 @@
   <div class="linea"></div>
 </div>
 
-<section class="razones">
+<section class="razones reveal">
   <div class="titulo-seccion">Razones (de muchas)</div>
   <div class="subtitulo-seccion">por las que quiero seguir sumando meses contigo</div>
   <ul class="lista-razones">
@@ -298,51 +109,70 @@
   <div class="linea"></div>
 </div>
 
-<section class="timeline">
-  <div class="titulo-seccion">Cinco meses, un paso a la vez</div>
+<section class="timeline reveal">
+  <div class="titulo-seccion">Seis meses, un paso a la vez</div>
   <div class="subtitulo-seccion">cada mes con algo nuevo por descubrir de nosotros</div>
   <div class="meses">
     <div class="mes"><div class="punto">1</div><div class="etiqueta">El inicio</div></div>
     <div class="mes"><div class="punto">2</div><div class="etiqueta">Conociéndonos</div></div>
     <div class="mes"><div class="punto">3</div><div class="etiqueta">Confianza</div></div>
     <div class="mes"><div class="punto">4</div><div class="etiqueta">Complicidad</div></div>
-    <div class="mes"><div class="punto">♡</div><div class="etiqueta">Hoy, 5 meses</div></div>
+    <div class="mes"><div class="punto">5</div><div class="etiqueta">Hoy, tu día</div></div>
+    <div class="mes"><div class="punto">♡</div><div class="etiqueta">Mañana, 6 meses</div></div>
   </div>
 </section>
 
-<section class="galeria">
-  <div class="titulo-seccion">Nuestros momentos</div>
-  <div class="subtitulo-seccion">un pequeño álbum de lo que hemos vivido</div>
-  <div class="grid-fotos">
-    <!-- Sube tus fotos a una carpeta "fotos" en tu repositorio
-         y reemplaza los nombres de archivo si son distintos.
-         Puedes agregar o quitar bloques ".marco" según cuántas fotos tengas -->
-    <div class="marco">
-      <img src="fotos/foto1.jpg" alt="Nosotros 1">
+<section class="destacadas reveal">
+  <div class="titulo-seccion">Mis favoritas</div>
+  <div class="subtitulo-seccion">las tres fotos que más quiero tener siempre a la vista</div>
+  <div class="grid-destacadas">
+    <!-- Estas 3 son las fotos destacadas, más grandes. Cambia foto1/foto2/foto3
+         por las que quieras resaltar -->
+    <div class="marco-grande" tabindex="0">
+      <span class="cinta">favorita</span>
+      <img src="fotos/foto1.jpg" alt="Foto favorita 1">
       <div class="caption">un momento nuestro</div>
     </div>
-    <div class="marco">
-      <img src="fotos/foto2.jpg" alt="Nosotros 2">
+    <div class="marco-grande" tabindex="0">
+      <span class="cinta">favorita</span>
+      <img src="fotos/foto2.jpg" alt="Foto favorita 2">
       <div class="caption">tu sonrisa favorita</div>
     </div>
-    <div class="marco">
-      <img src="fotos/foto3.jpg" alt="Nosotros 3">
+    <div class="marco-grande" tabindex="0">
+      <span class="cinta">favorita</span>
+      <img src="fotos/foto3.jpg" alt="Foto favorita 3">
       <div class="caption">esa noche</div>
     </div>
-    <div class="marco">
+  </div>
+</section>
+
+<section class="galeria reveal">
+  <div class="titulo-seccion">Más momentos nuestros</div>
+  <div class="subtitulo-seccion">un pequeño álbum de lo que hemos vivido — toca una foto para verla en grande</div>
+  <div class="grid-fotos">
+    <!-- Estas son las fotos restantes (foto4 a foto6). Las 3 destacadas
+         de arriba (foto1-foto3) no se repiten aquí. Agrega o quita
+         bloques ".marco" según cuántas fotos tengas -->
+    <div class="marco" tabindex="0">
       <img src="fotos/foto4.jpg" alt="Nosotros 4">
       <div class="caption">con cariño</div>
     </div>
-    <div class="marco">
+    <div class="marco" tabindex="0">
       <img src="fotos/foto5.jpg" alt="Nosotros 5">
       <div class="caption">un recuerdo más</div>
     </div>
-    <div class="marco">
+    <div class="marco" tabindex="0">
       <img src="fotos/foto6.jpg" alt="Nosotros 6">
       <div class="caption">tú y yo</div>
     </div>
   </div>
 </section>
+
+<!-- Lightbox: se abre al tocar cualquier foto de la galería -->
+<div class="lightbox" id="lightbox">
+  <button class="cerrar" id="cerrarLightbox" aria-label="Cerrar">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
 
 <div class="divisor">
   <div class="linea"></div>
@@ -350,7 +180,7 @@
   <div class="linea"></div>
 </div>
 
-<section class="promesas">
+<section class="promesas reveal">
   <div class="titulo-seccion">Lo que viene</div>
   <p>
     <!-- EDITA este mensaje si quieres -->
@@ -363,7 +193,7 @@
     que te cuide, y criatura cuando simplemente no encuentre otra palabra para lo especial que
     eres.
   </p>
-  <div class="destacado">Feliz 5 meses, mi niña, mi bebé, mi criatura.</div>
+  <div class="destacado">Feliz día, mi novia. Y feliz 6 meses, mi niña, mi bebé, mi criatura.</div>
 </section>
 
 <footer>
@@ -392,6 +222,51 @@
     h.style.animationDelay = (Math.random() * duration) + 's';
     field.appendChild(h);
   }
+
+  // Revela cada sección con una animación suave cuando entra en pantalla
+  const revelados = document.querySelectorAll('.reveal');
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach(entrada => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revelados.forEach(el => observador.observe(el));
+
+  // Lightbox: abre la foto en grande al tocar/clicar o con Enter
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const cerrarBtn = document.getElementById('cerrarLightbox');
+
+  function abrirLightbox(src, alt){
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    lightbox.classList.add('activo');
+  }
+  function cerrarLightbox(){
+    lightbox.classList.remove('activo');
+  }
+
+  document.querySelectorAll('.marco, .marco-grande').forEach(marco => {
+    const img = marco.querySelector('img');
+    marco.addEventListener('click', () => abrirLightbox(img.src, img.alt));
+    marco.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        abrirLightbox(img.src, img.alt);
+      }
+    });
+  });
+
+  cerrarBtn.addEventListener('click', cerrarLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) cerrarLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarLightbox();
+  });
 </script>
 
 </body>
