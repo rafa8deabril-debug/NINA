@@ -343,21 +343,37 @@ section{ position:relative; z-index:1; }
   100%{ opacity:0; }
 }
 
-/* contenedor del corazón: foto dentro con forma de corazón + partículas encima */
-.corazon-foto-wrap{
+/* escena central: agrupa la foto y el anillo de insignias que gira
+   alrededor de ella, todo centrado sobre el mismo punto */
+.escena-corazon{
   position: relative; z-index:2;
-  width: min(78vw, 380px); height: min(78vw, 380px);
-  margin: 40px auto 0;
+  width: min(94vw, 680px); height: min(94vw, 680px);
+  margin: 30px auto 0;
 }
-.corazon-foto-svg{
+
+/* contenedor de la foto: ahora circular, con más brillo y color para que
+   no se vea opaca */
+.corazon-foto-wrap{
+  position: absolute; z-index:2;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(46vw, 300px); height: min(46vw, 300px);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(230,198,92,0.55), 0 0 50px rgba(240,60,140,0.35);
+}
+.corazon-foto-img{
   position:absolute; inset:0; width:100%; height:100%;
-  filter: brightness(0.8) saturate(1.15);
-  opacity: 0.92;
+  background-size: cover; background-position: center;
+  filter: brightness(1.08) contrast(1.08) saturate(1.4);
 }
 .corazon-foto-brillo{
   position:absolute; inset:0; width:100%; height:100%;
   pointer-events:none;
-  background: radial-gradient(circle at 50% 38%, rgba(240,60,140,0.22), transparent 65%);
+  background:
+    radial-gradient(circle at 42% 32%, rgba(255,140,190,0.45), transparent 55%),
+    radial-gradient(circle at 68% 72%, rgba(230,198,92,0.28), transparent 60%),
+    radial-gradient(circle at 50% 50%, transparent 55%, rgba(20,4,10,0.35) 100%);
+  mix-blend-mode: screen;
 }
 .galaxia canvas#corazonParticulas{
   position: absolute; inset:0; z-index:3;
@@ -374,53 +390,70 @@ section{ position:relative; z-index:1; }
   text-shadow: 0 0 20px rgba(240,60,140,0.5);
 }
 
-/* insignias flotantes con frases, tipo "nebulosa de besos" */
+/* anillo de insignias: cubre toda la escena; cada .orbita-item se ubica
+   con JavaScript (translate), así el texto de la insignia nunca gira ni
+   queda de cabeza mientras da vueltas alrededor de la foto */
+.anillo-insignias{ position:absolute; inset:0; z-index:4; pointer-events:none; }
+.orbita-item{
+  position:absolute; top:0; left:0;
+  will-change: transform;
+  pointer-events:auto;
+}
+
+/* insignias flotantes con frases, tipo "nebulosa de besos" — más grandes,
+   con la foto de fondo teñida en un color distinto cada una para que se
+   vean vivas y no opacas */
 .insignia{
-  position:absolute; z-index:2;
+  position:relative; z-index:2;
   display:flex; align-items:center; justify-content:center;
   text-align:center; border-radius:50%;
-  background:
-    linear-gradient(0deg, rgba(36,11,17,0.62), rgba(36,11,17,0.62)),
-    url('foto3.jpg') center/cover;
-  border: 1px solid rgba(230,198,92,0.45);
-  color: var(--rosa-suave); font-style:italic; font-size: 0.78rem;
-  padding: 6px; line-height:1.15;
-  backdrop-filter: blur(2px);
+  background: url('foto3.jpg') center/cover;
+  color: var(--marfil); font-style:italic; font-size: 0.85rem;
+  padding: 8px; line-height:1.18;
   animation: flotar 6s ease-in-out infinite;
-  box-shadow: 0 0 22px rgba(240,60,140,0.15);
   cursor: pointer;
-  border: 0;
-  outline: 1px solid rgba(230,198,92,0.45);
-  outline-offset: -1px;
+  outline: 2px solid rgba(255,255,255,0.5);
+  outline-offset: -2px;
   transition: transform 0.35s ease, box-shadow 0.35s ease, outline-color 0.35s ease;
 }
-.insignia:hover{ transform: scale(1.08); box-shadow: 0 0 30px rgba(240,60,140,0.35); outline-color: rgba(230,198,92,0.9); }
-.insignia .texto-original{ position:relative; z-index:1; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
-.insignia .texto-revelado{ display:none; position:relative; z-index:1; font-size: 0.72em; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
+.insignia::before{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  background: var(--tinte, rgba(230,198,92,0.45));
+  mix-blend-mode: color;
+  pointer-events:none;
+}
+.insignia::after{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  box-shadow: inset 0 0 18px rgba(0,0,0,0.35);
+  pointer-events:none;
+}
+.insignia:hover{ transform: scale(1.1); box-shadow: 0 0 34px rgba(240,60,140,0.45); outline-color: rgba(255,255,255,0.9); }
+.insignia .texto-original{ position:relative; z-index:1; text-shadow: 0 1px 5px rgba(0,0,0,0.75); }
+.insignia .texto-revelado{ display:none; position:relative; z-index:1; font-size: 0.74em; text-shadow: 0 1px 5px rgba(0,0,0,0.8); }
 .insignia.revelada .texto-original{ display:none; }
 .insignia.revelada .texto-revelado{ display:block; }
 .insignia.revelada{ animation: latido 1.4s ease-in-out infinite; }
 
-.insignia.i1{ width: 96px; height:96px; top: 12%; left: 8%;  animation-delay: 0s; }
-.insignia.i2{ width: 78px; height:78px; top: 20%; right: 10%; animation-delay: 1.2s; }
-.insignia.i3{ width: 86px; height:86px; bottom: 22%; left: 6%; animation-delay: 2.1s; }
-.insignia.i4{ width: 70px; height:70px; bottom: 14%; right: 8%; animation-delay: 0.6s; }
-.insignia.i5{ width: 64px; height:64px; top: 46%; left: 2%; animation-delay: 1.8s; display:none; }
+.insignia.i1{ width: 132px; height:132px; --tinte: rgba(230,198,92,0.42); animation-delay: 0s; }
+.insignia.i2{ width: 112px; height:112px; --tinte: rgba(240,90,160,0.42); animation-delay: 1.2s; }
+.insignia.i3{ width: 122px; height:122px; --tinte: rgba(196,120,220,0.4); animation-delay: 2.1s; }
+.insignia.i4{ width: 100px; height:100px; --tinte: rgba(255,214,153,0.38); animation-delay: 0.6s; }
+.insignia.i5{ width: 96px;  height:96px;  --tinte: rgba(255,150,190,0.4);  animation-delay: 1.8s; }
 
 @keyframes flotar{
   0%,100%{ transform: translateY(0); }
-  50%{ transform: translateY(-14px); }
+  50%{ transform: translateY(-10px); }
 }
 
-@media (min-width: 700px){
-  .insignia.i5{ display:flex; }
+@media (max-width: 700px){
+  .orbita-item.i5-item{ display:none; }
 }
 @media (max-width: 480px){
-  .insignia{ font-size: 0.68rem; }
-  .insignia.i1{ width:74px; height:74px; }
-  .insignia.i2{ width:64px; height:64px; }
-  .insignia.i3{ width:68px; height:68px; }
-  .insignia.i4{ width:56px; height:56px; }
+  .insignia{ font-size: 0.7rem; }
+  .insignia.i1{ width:96px; height:96px; }
+  .insignia.i2{ width:84px; height:84px; }
+  .insignia.i3{ width:90px; height:90px; }
+  .insignia.i4{ width:76px; height:76px; }
 }
 
 .galaxia-scroll{
@@ -429,8 +462,22 @@ section{ position:relative; z-index:1; }
   color: var(--rosa); opacity:0.75; animation: bob 2.4s ease-in-out infinite;
 }
 
+/* ---------- Reproductor de música flotante ---------- */
+.musica-control{
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7a2436, var(--vino-medio) 75%);
+  border: 1px solid rgba(201,162,39,0.6);
+  color: var(--dorado-claro); font-size: 22px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  transition: transform 0.25s ease;
+}
+.musica-control:hover{ transform: scale(1.08); }
+.musica-control.sonando{ animation: latido 1.4s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce){
-  .galaxia .remolino, .galaxia .remolino-2, .galaxia .nube, .estrella, .estrella-fugaz, .insignia{ animation: none; }
+  .galaxia .remolino, .galaxia .remolino-2, .galaxia .nube, .estrella, .estrella-fugaz, .insignia, .musica-control.sonando{ animation: none; }
 }
 
 /* ---------- Galería tipo polaroid ---------- */
