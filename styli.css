@@ -428,8 +428,32 @@ section{ position:relative; z-index:1; }
   pointer-events:none;
 }
 .insignia:hover{ transform: scale(1.1); box-shadow: 0 0 34px rgba(240,60,140,0.45); outline-color: rgba(255,255,255,0.9); }
-.insignia .texto-original{ position:relative; z-index:1; text-shadow: 0 1px 5px rgba(0,0,0,0.75); }
-.insignia .texto-revelado{ display:none; position:relative; z-index:1; font-size: 0.74em; text-shadow: 0 1px 5px rgba(0,0,0,0.8); }
+.insignia .texto-original{
+  position:relative; z-index:1;
+  display:inline-block;
+  font-family:'Playfair Display', serif; font-style: italic; font-weight:600;
+  letter-spacing: 0.02em;
+  background: rgba(36,11,17,0.55);
+  border: 1px solid rgba(230,198,92,0.55);
+  border-radius: 12px;
+  padding: 7px 11px;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+.insignia .texto-revelado{
+  display:none; position:relative; z-index:1;
+  font-family:'Playfair Display', serif; font-style: italic; font-weight:500;
+  letter-spacing: 0.01em;
+  font-size: 0.74em; line-height:1.35;
+  background: rgba(36,11,17,0.62);
+  border: 1px solid rgba(230,198,92,0.55);
+  border-radius: 12px;
+  padding: 8px 12px;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+}
 .insignia.revelada .texto-original{ display:none; }
 .insignia.revelada .texto-revelado{ display:block; }
 .insignia.revelada{ animation: latido 1.4s ease-in-out infinite; }
