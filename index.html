@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Día de la Novia ♡</title>
+<title>Rafael &amp; Amy ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styli.css">
@@ -14,31 +14,67 @@
 
 <section class="galaxia">
   <div class="remolino"></div>
+  <div class="remolino-2"></div>
+  <div class="nube n1"></div>
+  <div class="nube n2"></div>
+  <div class="nube n3"></div>
   <div class="estrellas" id="estrellas"></div>
+  <div id="fugaces"></div>
 
-  <div class="insignia i1">nebulosa<br>de besos</div>
-  <div class="insignia i2">nuestro<br>universo</div>
-  <div class="insignia i3">destino<br>estelar</div>
-  <div class="insignia i4">infinito ∞</div>
-  <div class="insignia i5">constelación<br>de risas</div>
+  <!-- Cada insignia tiene una frase corta visible y una frase romántica que
+       aparece al tocarla (data-frase). Toca de nuevo para volver al texto original. -->
+  <div class="insignia i1" tabindex="0" role="button" aria-label="nebulosa de besos"
+       data-frase="Cada beso tuyo es una estrella nueva en mi cielo.">
+    <span class="texto-original">nebulosa<br>de besos</span>
+    <span class="texto-revelado">Cada beso tuyo es una estrella nueva en mi cielo.</span>
+  </div>
+  <div class="insignia i2" tabindex="0" role="button" aria-label="nuestro universo"
+       data-frase="Entre todos los mundos posibles, elegí quedarme en el tuyo.">
+    <span class="texto-original">nuestro<br>universo</span>
+    <span class="texto-revelado">Entre todos los mundos posibles, elegí quedarme en el tuyo.</span>
+  </div>
+  <div class="insignia i3" tabindex="0" role="button" aria-label="destino estelar"
+       data-frase="Si el destino nos cruzó, fue lo más acertado que hizo.">
+    <span class="texto-original">destino<br>estelar</span>
+    <span class="texto-revelado">Si el destino nos cruzó, fue lo más acertado que hizo.</span>
+  </div>
+  <div class="insignia i4" tabindex="0" role="button" aria-label="infinito"
+       data-frase="Contigo, hasta el infinito se queda corto.">
+    <span class="texto-original">infinito ∞</span>
+    <span class="texto-revelado">Contigo, hasta el infinito se queda corto.</span>
+  </div>
+  <div class="insignia i5" tabindex="0" role="button" aria-label="constelación de risas"
+       data-frase="Tu risa es la constelación que más me gusta encontrar.">
+    <span class="texto-original">constelación<br>de risas</span>
+    <span class="texto-revelado">Tu risa es la constelación que más me gusta encontrar.</span>
+  </div>
 
   <div class="eyebrow">toca la pantalla para comenzar</div>
-  <canvas id="corazonParticulas"></canvas>
+
+  <div class="corazon-foto-wrap">
+    <svg viewBox="0 0 32 29" class="corazon-foto-svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <clipPath id="heartClipMain" clipPathUnits="userSpaceOnUse">
+          <path d="M16 28.5C16 28.5 1 19.3 1 9.7C1 4.9 4.8 1 9.5 1C12.4 1 15 2.5 16 4.9C17 2.5 19.6 1 22.5 1C27.2 1 31 4.9 31 9.7C31 19.3 16 28.5 16 28.5Z"/>
+        </clipPath>
+      </defs>
+      <image href="foto3.jpg" x="0" y="0" width="32" height="29" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClipMain)"/>
+    </svg>
+    <div class="corazon-foto-brillo" aria-hidden="true"></div>
+    <canvas id="corazonParticulas"></canvas>
+  </div>
+
   <div class="galaxia-texto">una galaxia hecha de nosotros dos</div>
   <div class="galaxia-scroll">desliza ↓</div>
 </section>
 
-<!-- Música de fondo: coloca un archivo llamado musica.mp3 en esta misma
-     carpeta (junto a index.html). Se activa con el primer toque en la
-     pantalla, ya que los navegadores no permiten autoplay con sonido -->
-<audio id="musicaFondo" src="musica.mp3" loop preload="auto"></audio>
-<button class="musica-control" id="botonMusica" aria-label="Reproducir o pausar música" title="Música">♪</button>
-
 <section class="hero">
+  <div class="hero-hearts" id="heroHearts"></div>
+
   <div class="eyebrow">Feliz día, mi novia</div>
   <h1>
     Día de la Novia
-    <span>[Tu Nombre] &amp; [Nombre de ella]</span>
+    <span>Rafael &amp; Amy</span>
   </h1>
 
   <div class="pulse-heart">
@@ -55,24 +91,24 @@
 <section class="carta reveal">
   <div class="titulo-seccion">Para ti</div>
   <p>
-    <!-- EDITA este mensaje con tus propias palabras -->
-    Han sido cinco meses cortos para lo mucho que siento y larguísimos para todo lo que hemos
-    construido sin darnos cuenta. Recuerdo el primer día como si fuera ayer: los nervios, las
-    ganas de decir todo bien, y esa sensación de que algo estaba empezando a cambiar en mí.
+    Hay personas que llegan y de a poco se vuelven costumbre; y hay personas que llegan y sin
+    avisar se vuelven hogar. Tú fuiste lo segundo. Desde que apareciste, algo en mí encontró
+    un lugar donde quedarse quieto, donde dejar de buscar.
   </p>
   <p>
-    Desde entonces cada día contigo se ha vuelto mi lugar favorito. No el más bonito, ni el más
-    perfecto, simplemente el más mío. Contigo aprendí que el amor también se construye en lo
-    pequeño: en un mensaje de buenos días, en una llamada que se alarga sin querer, en reírnos
-    de tonterías que solo nosotros entendemos.
+    Contigo aprendí que el amor no necesita ser perfecto para ser real: se construye en lo
+    pequeño, en un mensaje de buenos días, en una llamada que se alarga sin querer, en
+    reírnos de tonterías que solo nosotros entendemos. Cada día a tu lado se ha vuelto mi
+    lugar favorito, no el más bonito ni el más perfecto, simplemente el más mío.
   </p>
   <p>
-    Gracias por elegirme, por tenerme paciencia, por quedarte incluso en los días donde no tenía
-    mucho que ofrecer más que mis ganas de seguir intentándolo contigo. Hoy quiero celebrarte a
-    ti, simplemente por ser mi novia. Y justo mañana, como si el universo también quisiera
-    festejar, cumplimos seis meses juntos.
+    Gracias por elegirme, por tenerme paciencia, por quedarte incluso en los días donde no
+    tenía mucho que ofrecer más que mis ganas de seguir intentándolo contigo. Hoy quiero
+    celebrarte a ti, simplemente por ser mi novia, mi persona, mi lugar seguro en medio de
+    todo. Lo que siento por ti no cabe entero en estas palabras, pero espero que sientas,
+    aunque sea un poco, todo lo que despiertas en mí.
   </p>
-  <div class="firma">Con todo mi cariño, [Tu Nombre]</div>
+  <div class="firma">Con todo mi cariño, Rafael</div>
   <div class="sello" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 3 15 3 8.5C3 5.5 5.2 3 8 3C9.9 3 11.4 4 12 5.5C12.6 4 14.1 3 16 3C18.8 3 21 5.5 21 8.5C21 15 12 21 12 21Z" fill="#E6C65C"/></svg>
   </div>
@@ -89,40 +125,42 @@
   <div class="subtitulo-seccion">porque un solo nombre nunca fue suficiente para ti</div>
   <div class="apodos-grid">
     <div class="apodo-card">
+      <div class="icono">✦</div>
       <div class="palabra">Niña</div>
       <p>Porque conservas esa forma de reírte, de emocionarte por lo pequeño y de mirar el
       mundo con curiosidad que me enamora cada vez más.</p>
+      <div class="linea-mini"></div>
     </div>
     <div class="apodo-card">
+      <div class="icono">♡</div>
       <div class="palabra">Bebé</div>
       <p>Porque quiero cuidarte, consentirte y ser tu lugar seguro. Porque me nace protegerte
       hasta de tus propios malos días.</p>
+      <div class="linea-mini"></div>
     </div>
     <div class="apodo-card">
+      <div class="icono">✧</div>
       <div class="palabra">Criatura</div>
       <p>Porque no encuentro otra palabra para algo tan único como tú. Eres distinta a todo lo
       que conocí antes, y eso es lo que más quiero de nosotros.</p>
+      <div class="linea-mini"></div>
+    </div>
+    <div class="apodo-card">
+      <div class="icono">❋</div>
+      <div class="palabra">Preciosa</div>
+      <p>Porque cada gesto tuyo, hasta los que crees más simples, tiene algo que a mí me
+      parece digno de mirar dos veces.</p>
+      <div class="linea-mini"></div>
+    </div>
+    <div class="apodo-card">
+      <div class="icono">☾</div>
+      <div class="palabra">Mi persona</div>
+      <p>Porque de todas las personas que pude elegir para compartir mis días, eres tú con
+      quien quiero seguir sumando historias.</p>
+      <div class="linea-mini"></div>
     </div>
   </div>
-</section>
-
-<div class="divisor">
-  <div class="linea"></div>
-  <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 3 15 3 8.5C3 5.5 5.2 3 8 3C9.9 3 11.4 4 12 5.5C12.6 4 14.1 3 16 3C18.8 3 21 5.5 21 8.5C21 15 12 21 12 21Z" fill="#C9A227"/></svg>
-  <div class="linea"></div>
-</div>
-
-<section class="razones reveal">
-  <div class="titulo-seccion">Razones (de muchas)</div>
-  <div class="subtitulo-seccion">por las que quiero seguir sumando meses contigo</div>
-  <ul class="lista-razones">
-    <li><span class="num">01</span> Por tu forma de hablar cuando te emocionas contando algo que te gusta.</li>
-    <li><span class="num">02</span> Porque me haces reír incluso en los días en que no tenía ganas de reírme.</li>
-    <li><span class="num">03</span> Por cómo te preocupas por mí sin que yo tenga que pedírtelo.</li>
-    <li><span class="num">04</span> Porque contigo puedo ser yo, sin filtros ni máscaras.</li>
-    <li><span class="num">05</span> Por tu paciencia, incluso cuando yo mismo la pierdo.</li>
-    <li><span class="num">06</span> Porque cada foto que tomamos juntos se convirtió en un recuerdo que atesoro.</li>
-  </ul>
+  <div class="apodos-cierre">y aún así, ningún apodo te describe tan bien como simplemente "mía".</div>
 </section>
 
 <div class="divisor">
@@ -148,22 +186,20 @@
   <div class="titulo-seccion">Mis favoritas</div>
   <div class="subtitulo-seccion">las tres fotos que más quiero tener siempre a la vista</div>
   <div class="grid-destacadas">
-    <!-- Estas 3 son las fotos destacadas, más grandes. Cambia foto1/foto2/foto3
-         por las que quieras resaltar -->
     <div class="marco-grande" tabindex="0">
       <span class="cinta">favorita</span>
       <img src="foto1.jpg" alt="Foto favorita 1">
-      <div class="caption">un momento nuestro</div>
+      <div class="caption">mi foto favorita tuya</div>
     </div>
     <div class="marco-grande" tabindex="0">
       <span class="cinta">favorita</span>
       <img src="foto2.jpg" alt="Foto favorita 2">
-      <div class="caption">tu sonrisa favorita</div>
+      <div class="caption">esos ojos que amo</div>
     </div>
     <div class="marco-grande" tabindex="0">
       <span class="cinta">favorita</span>
       <img src="foto3.jpg" alt="Foto favorita 3">
-      <div class="caption">esa noche</div>
+      <div class="caption">el beso que quiero recordar siempre</div>
     </div>
   </div>
 </section>
@@ -172,20 +208,17 @@
   <div class="titulo-seccion">Más momentos nuestros</div>
   <div class="subtitulo-seccion">un pequeño álbum de lo que hemos vivido — toca una foto para verla en grande</div>
   <div class="grid-fotos">
-    <!-- Estas son las fotos restantes (foto4 a foto6). Las 3 destacadas
-         de arriba (foto1-foto3) no se repiten aquí. Agrega o quita
-         bloques ".marco" según cuántas fotos tengas -->
     <div class="marco" tabindex="0">
-      <img src="foto4.jpg" alt="Nosotros 4">
-      <div class="caption">con cariño</div>
+      <img src="foto4.jpg" alt="Dibujo con nuestras iniciales R y A">
+      <div class="caption">R + A, para siempre</div>
     </div>
     <div class="marco" tabindex="0">
-      <img src="foto5.jpg" alt="Nosotros 5">
-      <div class="caption">un recuerdo más</div>
+      <img src="foto5.jpg" alt="Primer plano de su rostro con lentes">
+      <div class="caption">esa mirada de cerca que amo</div>
     </div>
     <div class="marco" tabindex="0">
-      <img src="foto6.jpg" alt="Nosotros 6">
-      <div class="caption">tú y yo</div>
+      <img src="foto6.jpg" alt="Dibujo de un gatito rodeado de corazones">
+      <div class="caption">el gatito que dibujaste con amor</div>
     </div>
   </div>
 </section>
@@ -205,7 +238,6 @@
 <section class="promesas reveal">
   <div class="titulo-seccion">Lo que viene</div>
   <p>
-    <!-- EDITA este mensaje si quieres -->
     No sé qué tan lejos vamos a llegar, pero sé que quiero seguir intentándolo contigo. Quiero
     más fotos torpes, más llamadas hasta tarde, más risas por cosas que a nadie más le
     parecerían graciosas.
@@ -245,18 +277,51 @@
     field.appendChild(h);
   }
 
-  // Estrellitas fijas de la portada "galaxia del amor"
+  // Corazoncitos flotantes propios de la portada / hero, más densos y cercanos
+  const heroHearts = document.getElementById('heroHearts');
+  const totalHero = 16;
+  for (let i = 0; i < totalHero; i++) {
+    const h = document.createElement('div');
+    h.className = 'hero-heart';
+    h.textContent = '♥';
+    h.style.left = Math.random() * 100 + '%';
+    const size = 12 + Math.random() * 22;
+    h.style.fontSize = size + 'px';
+    const duration = 9 + Math.random() * 12;
+    h.style.animationDuration = duration + 's';
+    h.style.animationDelay = (Math.random() * duration) + 's';
+    heroHearts.appendChild(h);
+  }
+
+  // Estrellitas fijas de la portada "galaxia del amor", con variedad de
+  // tamaños y tonos para que el fondo se vea más vivo y detallado
   const cieloEstrellas = document.getElementById('estrellas');
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 130; i++) {
     const e = document.createElement('div');
     e.className = 'estrella';
+    if (Math.random() > 0.85) e.classList.add('grande');
+    if (Math.random() > 0.8) e.classList.add('dorada');
     e.style.left = Math.random() * 100 + '%';
     e.style.top = Math.random() * 100 + '%';
     e.style.animationDelay = (Math.random() * 3) + 's';
+    e.style.animationDuration = (2 + Math.random() * 3) + 's';
     cieloEstrellas.appendChild(e);
   }
 
-  // Corazón dibujado con partículas en canvas (efecto "nebulosa" tipo galaxia)
+  // Estrellas fugaces ocasionales, aparecen y desaparecen en distintos puntos
+  const cieloFugaces = document.getElementById('fugaces');
+  for (let i = 0; i < 4; i++) {
+    const f = document.createElement('div');
+    f.className = 'estrella-fugaz';
+    f.style.top = (Math.random() * 60) + '%';
+    f.style.left = (50 + Math.random() * 45) + '%';
+    f.style.animationDelay = (Math.random() * 10) + 's';
+    f.style.animationDuration = (6 + Math.random() * 6) + 's';
+    cieloFugaces.appendChild(f);
+  }
+
+  // Corazón dibujado con partículas en canvas, encima de la foto en forma de
+  // corazón, tipo "nebulosa" hecha de nosotros dos
   (function dibujarCorazon(){
     const canvas = document.getElementById('corazonParticulas');
     const ctx = canvas.getContext('2d');
@@ -273,15 +338,15 @@
     medir();
     window.addEventListener('resize', medir);
 
-    // Genera puntos sobre la curva paramétrica de un corazón
+    // Genera puntos sobre la curva paramétrica de un corazón, un poco por
+    // fuera del contorno para que la foto se vea a través del centro
     const puntos = [];
-    const cantidad = 260;
+    const cantidad = 220;
     for (let i = 0; i < cantidad; i++) {
       const t = (i / cantidad) * Math.PI * 2;
       const x = 16 * Math.pow(Math.sin(t), 3);
       const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
-      // un poco de dispersión aleatoria, como una nube de partículas
-      const disp = Math.random() * 6;
+      const disp = Math.random() * 5;
       const angDisp = Math.random() * Math.PI * 2;
       puntos.push({
         x: x + Math.cos(angDisp) * disp,
@@ -301,15 +366,8 @@
       const cx = ancho / 2;
       const cy = alto / 2;
 
-      // resplandor central
-      const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(ancho, alto) / 2);
-      glow.addColorStop(0, 'rgba(240,60,140,0.18)');
-      glow.addColorStop(1, 'rgba(240,60,140,0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, ancho, alto);
-
       puntos.forEach(p => {
-        const titileo = 0.55 + 0.45 * Math.sin(tiempo * 2 + p.fase);
+        const titileo = 0.45 + 0.4 * Math.sin(tiempo * 2 + p.fase);
         const px = cx + p.x * escala;
         const py = cy + p.y * escala;
         ctx.beginPath();
@@ -334,6 +392,25 @@
     });
   }, { threshold: 0.15 });
   revelados.forEach(el => observador.observe(el));
+
+  // Insignias de la galaxia: al tocarlas muestran una frase romántica y,
+  // al volver a tocarlas, regresan a su texto original
+  document.querySelectorAll('.insignia').forEach(insignia => {
+    function alternar(){
+      insignia.classList.toggle('revelada');
+    }
+    insignia.addEventListener('click', (e) => {
+      e.stopPropagation();
+      alternar();
+    });
+    insignia.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        alternar();
+      }
+    });
+  });
 
   // Lightbox: abre la foto en grande al tocar/clicar o con Enter
   const lightbox = document.getElementById('lightbox');
@@ -368,39 +445,6 @@
     if (e.key === 'Escape') cerrarLightbox();
   });
 
-  // Música de fondo: los navegadores bloquean el autoplay con sonido,
-  // así que se activa con el primer toque en la pantalla, y además hay
-  // un botón flotante para pausarla o volver a ponerla en cualquier momento
-  const musica = document.getElementById('musicaFondo');
-  const botonMusica = document.getElementById('botonMusica');
-  let musicaIniciada = false;
-
-  function activarMusicaPrimeraVez(){
-    if (musicaIniciada) return;
-    musicaIniciada = true;
-    musica.volume = 0.55;
-    musica.play().then(() => {
-      botonMusica.classList.add('sonando');
-      botonMusica.textContent = '♫';
-    }).catch(() => {
-      // si el navegador aún así bloquea, el usuario puede tocar el botón
-    });
-  }
-  document.addEventListener('click', activarMusicaPrimeraVez, { once: true });
-  document.addEventListener('touchstart', activarMusicaPrimeraVez, { once: true });
-
-  botonMusica.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (musica.paused) {
-      musica.play();
-      botonMusica.classList.add('sonando');
-      botonMusica.textContent = '♫';
-    } else {
-      musica.pause();
-      botonMusica.classList.remove('sonando');
-      botonMusica.textContent = '♪';
-    }
-  });
 </script>
 
 </body>
